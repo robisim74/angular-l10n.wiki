@@ -74,7 +74,7 @@ Because strings must be written within quotes, use the `\` escape character to i
 ```
 
 ### Changing language
-To change language at runtime, call the following method:
+To change language at runtime, call the following methods:
 ```TypeScript
 this.locale.setCurrentLanguage(language);
 this.localization.updateTranslation(); // Need to update the translation.

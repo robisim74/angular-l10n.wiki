@@ -14,7 +14,7 @@ this.locale.definePreferredCurrency('USD');
 ```
 
 ### Changing locale and currency
-To change locale at runtime, call the following method:
+To change locale at runtime, call the following methods:
 ```TypeScript
 this.locale.setCurrentLocale(language, country);
 this.localization.updateTranslation(); // Need to update the translation.

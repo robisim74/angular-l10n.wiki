@@ -1,4 +1,4 @@
-# Getting Started
+## Getting Started
 
 * [Getting the translation](Getting-the-translation)
 * [First scenario](First-scenario)

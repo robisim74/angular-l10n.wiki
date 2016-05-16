@@ -1,5 +1,3 @@
-Now this library uses pure pipes. To know the advantages over impure pipes, please see [here](https://angular.io/docs/ts/latest/guide/pipes.html). 
-
 ### Messages
 ```
 expression | translate:lang

@@ -7,12 +7,12 @@ import {LocaleService} from 'angular2localization/angular2localization';
 @Component({
     selector: 'app-component',
     ...
-    providers: [LocaleService], // Inherited by all descendants.
+    providers: [LocaleService] // Inherited by all descendants.
 })
 
 export class AppComponent {
 
-    constructor(public locale: LocaleService,) {
+    constructor(public locale: LocaleService) {
 
         // Required: default language (ISO 639 two-letter code) and country (ISO 3166 two-letter, uppercase code).
         this.locale.definePreferredLocale('en', 'US');

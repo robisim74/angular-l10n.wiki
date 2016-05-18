@@ -7,7 +7,7 @@ import {LocaleService, LocalizationService} from 'angular2localization/angular2l
 @Component({
     selector: 'app-component',
     ...
-    providers: [LocaleService, LocalizationService], // Inherited by all descendants.
+    providers: [LocaleService, LocalizationService] // Inherited by all descendants.
 })
 
 export class AppComponent {

@@ -80,3 +80,23 @@ this.locale.setCurrentLanguage(language);
 this.localization.updateTranslation(); // Need to update the translation.
 ```
 where `language` is the two-letter code of the new language (ISO 639).
+
+
+### Multilanguage views
+If you need to show different languages in a single view, you can create child components with new instances of the services. When you initialize `LocaleService`, instead of using `definePreferredLanguage` method (which is used as the default for the app), you must call the `setCurrentLanguage` method:
+```TypeScript
+export class ChildComponent {
+
+    constructor(public locale: LocaleService, public localization: LocalizationService) {
+
+        this.locale.addLanguage('ar');
+
+        this.locale.setCurrentLanguage('ar');
+
+        // Initializes LocalizationService.
+        ...
+
+    }
+
+}
+```

@@ -4,3 +4,4 @@
 * [First scenario](First-scenario)
 * [Second scenario](Second-scenario)
 * [Third scenario](Third-scenario)
+* [Number validation](Number-validation)

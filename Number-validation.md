@@ -35,39 +35,54 @@ where `locale` is a reference to `LocaleService`.
 ### Full example with FormBuilder and NgFormControl
 This is the view:
 ```Html
-<form [ngFormModel]="numberForm" (ngSubmit)="onSubmit(numberForm.value)">
-    <div>
-        <md-input ref-decimal="ngForm" [ngFormControl]="numberForm.controls['decimal']" [(ngModel)]="value"></md-input>
+<md-card>
+    <md-card-title>{{ 'NUMBERS' | translate:lang }}</md-card-title>
+    <md-card-content>
+        <form [ngFormModel]="numberForm" (ngSubmit)="onSubmit(numberForm.value)">
+            <div>
+                <md-input placeholder="{{ 0 | localedecimal:defaultLocale:digits }}" ref-decimal="ngForm" [ngFormControl]="numberForm.controls['decimal']"
+                    [(ngModel)]="value" (keyup)="decimal.control.valid ? parsedValue : parsedValue = null" style="width: 100%"></md-input>
 
-        <div *ngIf="decimal.control.hasError('format')">
-            {{ 'NUMBER_IS_INVALID' | translate:lang }}
-        </div>
-        <div *ngIf="decimal.control.hasError('minValue')">
-            {{ 'MIN_VALUE_ERROR' | translate:lang }} {{ minValue | localedecimal:defaultLocale:digits }}
-        </div>
-        <div *ngIf="decimal.control.hasError('maxValue')">
-            {{ 'MAX_VALUE_ERROR' | translate:lang }} {{ maxValue | localedecimal:defaultLocale:digits }}
-        </div>
-    </div>
-    <button type="submit" [disabled]="!decimal.control.valid" md-raised-button>{{ 'SUBMIT' | translate:lang }}</button>
-    
-    <p>{{ 'NUMBER_VALUE' | translate:lang }} {{ parsedValue }}</p>
-</form>
+                <div *ngIf="decimal.control.hasError('format') && value != ''" style="color: #D32F2F;">
+                    {{ 'NUMBER_IS_INVALID' | translate:lang }} {{ 0 | localedecimal:defaultLocale:digits }}
+                </div>
+                <div *ngIf="decimal.control.hasError('minValue') && value != ''" style="color: #D32F2F;">
+                    {{ 'MIN_VALUE_ERROR' | translate:lang }} {{ minValue | localedecimal:defaultLocale:digits }}
+                </div>
+                <div *ngIf="decimal.control.hasError('maxValue') && value != ''" style="color: #D32F2F;">
+                    {{ 'MAX_VALUE_ERROR' | translate:lang }} {{ maxValue | localedecimal:defaultLocale:digits }}
+                </div>
+            </div>
+            <br>
+            <button type="submit" [disabled]="!decimal.control.valid" md-raised-button color="primary">{{ 'SUBMIT' | translate:lang }}</button>
+            <br>
+            <br>
+            <p>{{ 'NUMBER_VALUE' | translate:lang }} {{ parsedValue }}</p>
+        </form>
+    </md-card-content>
+</md-card>
 ```
 and the code of the component is the following:
 ```TypeScript
+import {Component} from '@angular/core';
+// FormBuilder with NgFormControl.
+import {FormBuilder, ControlGroup} from '@angular/common';
+// Angular 2 Material.
+import {MD_CARD_DIRECTIVES} from '@angular2-material/card';
+import {MD_INPUT_DIRECTIVES} from '@angular2-material/input';
+import {MdButton} from '@angular2-material/button';
 // Services.
 import {Locale, LocaleService, LocalizationService, LocaleParser} from 'angular2localization/angular2localization';
 // Pipes.
 import {TranslatePipe} from 'angular2localization/angular2localization';
 import {LocaleDecimalPipe} from 'angular2localization/angular2localization';
-// Directives.
+// Directives for FormBuilder with NgFormControl.
 import {LocaleNumberValidator, validateLocaleNumber} from 'angular2localization/angular2localization';
 
 @Component({
-    ...
+    templateUrl: './app/validation.component.html',
     pipes: [TranslatePipe, LocaleDecimalPipe],
-    directives: [LocaleNumberValidator, ...]
+    directives: [LocaleNumberValidator, MD_CARD_DIRECTIVES, MD_INPUT_DIRECTIVES, MdButton]
 })
 
 export class ValidationComponent extends Locale {
@@ -81,6 +96,7 @@ export class ValidationComponent extends Locale {
 
     parsedValue: number = null;
 
+    // FormBuilder with NgFormControl.
     numberForm: ControlGroup;
 
     constructor(public locale: LocaleService, public localization: LocalizationService, private fb: FormBuilder) {

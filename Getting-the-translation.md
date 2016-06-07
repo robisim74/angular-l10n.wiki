@@ -58,7 +58,7 @@ For example, to get the local date, add in the template:
 ```
 and include in the component:
 ```TypeScript
-import {LocalizationService, LocaleDatePipe} from 'angular2localization/angular2localization';
+import {LocaleService, LocaleDatePipe} from 'angular2localization/angular2localization';
 
 @Component({
     ...

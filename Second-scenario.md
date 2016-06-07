@@ -14,7 +14,7 @@ export class AppComponent {
 
     constructor(public locale: LocaleService, public localization: LocalizationService) {
 
-        // Adds a new language (ISO 639 two-letter code).
+        // Adds a new language (ISO 639 two-letter or three-letter code).
         this.locale.addLanguage('en');
         // Add a new language here.
 
@@ -79,7 +79,7 @@ To change language at runtime, call the following methods:
 this.locale.setCurrentLanguage(language);
 this.localization.updateTranslation(); // Need to update the translation.
 ```
-where `language` is the two-letter code of the new language (ISO 639).
+where `language` is the two-letter or three-letter code of the new language (ISO 639).
 
 
 ### Multilanguage views
@@ -95,7 +95,7 @@ export class ChildComponent {
 
     constructor(public locale: LocaleService, public localization: LocalizationService) {
         
-        // Adds a new language (ISO 639 two-letter code).
+        // Adds a new language (ISO 639 two-letter or three-letter code).
         this.locale.addLanguage('ar');
 
         this.locale.setCurrentLanguage('ar');

@@ -14,7 +14,7 @@ export class AppComponent {
 
     constructor(public locale: LocaleService) {
 
-        // Required: default language (ISO 639 two-letter code) and country (ISO 3166 two-letter, uppercase code).
+        // Required: default language (ISO 639 two-letter or three-letter code) and country (ISO 3166 two-letter, uppercase code).
         this.locale.definePreferredLocale('en', 'US');
 
         // Optional: default currency (ISO 4217 three-letter code).
@@ -24,3 +24,4 @@ export class AppComponent {
 
 }
 ```
+Read more [Defining default locale](Defining-default-locale).

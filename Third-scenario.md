@@ -2,7 +2,7 @@
 
 Unlike what said for messages in the [Second scenario](Second-scenario), use the following code in the body of constructor of the route component:
 ```TypeScript
-// Adds a new language (ISO 639 two-letter code).
+// Adds a new language (ISO 639 two-letter or three-letter code).
 this.locale.addLanguage('en');
 // Add a new language here.
 
@@ -19,10 +19,12 @@ To change locale at runtime, call the following methods:
 this.locale.setCurrentLocale(language, country);
 this.localization.updateTranslation(); // Need to update the translation.
 ```
-where `language` is the two-letter code of the new language (ISO 639) and `country` is the two-letter, uppercase code of the new country (ISO 3166).
+where `language` is the two-letter or three-letter code of the new language (ISO 639) and `country` is the two-letter, uppercase code of the new country (ISO 3166).
 
 To change currency at runtime, call the following method:
 ```TypeScript
 this.locale.setCurrentCurrency(currency);
 ```
 where `currency` is the three-letter code of the new currency (ISO 4217).
+
+Read more [Defining default locale](Defining-default-locale).

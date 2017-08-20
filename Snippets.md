@@ -79,5 +79,3 @@ AppModule:
 })
 ```
 Json files: _global.json_, _lang-en.json_, _locale-en-GB.json_, _locale-en-US.json_ etc.
-
-The service merges the providers in order: so if it doesn't find a key in _locale_ or _lang_ files, it uses the key of _global_ file.
